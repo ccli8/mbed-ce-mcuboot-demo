@@ -51,13 +51,12 @@ target_sources(${APP_TARGET}
     PRIVATE
         secondary_bd.cpp
         enc_key.c
-        signing_keys.c
         shared_data.c
 )
 
 target_link_libraries(${APP_TARGET}
     PRIVATE
-        mbed-baremetal        
+        mbed-baremetal
         mbed-mcuboot
         mbed-mbedtls
         $<$<IN_LIST:COMPONENT_DATAFLASH=1,${MBED_TARGET_DEFINITIONS}>:mbed-storage-dataflash>

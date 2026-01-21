@@ -1,5 +1,4 @@
 {
-    "requires": ["bare-metal", "mbedtls", "events", "mcuboot", "flashiap-block-device", "spif-driver", "qspif", "mbed-trace", "sd", "nusd"],
     "macros": [
         "MBEDTLS_USER_CONFIG_FILE=\"mbedtls_user_config.h\""
     ],
@@ -70,10 +69,10 @@
             "mcuboot.max-img-sectors"                   : "0xE6",
             "mcuboot.read-granularity"                  : 4,
             "target.components_add"                     : ["SPIF"],
-            "spif-driver.SPI_MOSI"                      : "PJ_1",
-            "spif-driver.SPI_MISO"                      : "PJ_0",
-            "spif-driver.SPI_CLK"                       : "PI_15",
-            "spif-driver.SPI_CS"                        : "PI_14"
+            "spif-driver.spi-mosi"                      : "PJ_1",
+            "spif-driver.spi-miso"                      : "PJ_0",
+            "spif-driver.spi-clk"                       : "PI_15",
+            "spif-driver.spi-cs"                        : "PI_14"
         },
         "NUMAKER_IOT_M467_SPIF_TEST": {
             "mcuboot.slot-size"                         : "0x73000"
@@ -92,10 +91,10 @@
             "mcuboot.max-img-sectors"                   : "0xE2",
             "mcuboot.read-granularity"                  : 4,
             "target.components_add"                     : ["SPIF"],
-            "spif-driver.SPI_MOSI"                      : "PJ_1",
-            "spif-driver.SPI_MISO"                      : "PJ_0",
-            "spif-driver.SPI_CLK"                       : "PI_15",
-            "spif-driver.SPI_CS"                        : "PI_14"
+            "spif-driver.spi-mosi"                      : "PJ_1",
+            "spif-driver.spi-miso"                      : "PJ_0",
+            "spif-driver.spi-clk"                       : "PI_15",
+            "spif-driver.spi-cs"                        : "PI_14"
         },
         "NUMAKER_IOT_M467_SPIF_BOOT80K_TEST": {
             "mcuboot.slot-size"                         : "0x70000"
@@ -131,10 +130,10 @@
             "mcuboot.max-img-sectors"                   : "0x66",
             "mcuboot.read-granularity"                  : 4,
             "target.components_add"                     : ["SPIF"],
-            "spif-driver.SPI_MOSI"                      : "PC_0",
-            "spif-driver.SPI_MISO"                      : "PC_1",
-            "spif-driver.SPI_CLK"                       : "PC_2",
-            "spif-driver.SPI_CS"                        : "PC_3"
+            "spif-driver.spi-mosi"                      : "PC_0",
+            "spif-driver.spi-miso"                      : "PC_1",
+            "spif-driver.spi-clk"                       : "PC_2",
+            "spif-driver.spi-cs"                        : "PC_3"
         },
         "NUMAKER_IOT_M487_SPIF_TEST": {
             "mcuboot.slot-size"                         : "0x33000"

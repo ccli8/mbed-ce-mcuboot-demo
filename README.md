@@ -211,7 +211,7 @@ Build `mbed-ce-mcuboot-demo`:
 
     ```
     $ mkdir build; cd build
-    $ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Develop -DMBED_TARGET=NUMAKER_IOT_M487_SPIF_TEST
+    $ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Develop -DMBED_TARGET=NUMAKER_IOT_M487_SPIF_TEST -DMCUBOOT_SIGNING_KEY="signing-keys.pem" -DMBED_USE_SHALLOW_SUBMODULES=FALSE
     $ ninja
     $ cd ..
     ```
@@ -220,7 +220,7 @@ Build `mbed-ce-mcuboot-demo`:
 
     ```
     $ mkdir build; cd build
-    $ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Develop -DMBED_TARGET=NUMAKER_IOT_M467_FLASHIAP_DUALBANK_TEST
+    $ cmake .. -GNinja -DCMAKE_BUILD_TYPE=Develop -DMBED_TARGET=NUMAKER_IOT_M467_FLASHIAP_DUALBANK_TEST -DMCUBOOT_SIGNING_KEY="signing-keys.pem" -DMBED_USE_SHALLOW_SUBMODULES=FALSE
     $ ninja
     $ cd ..
     ```
@@ -509,12 +509,7 @@ In the following, we guide how to change the signature algorithm to ECDSA:
     $ imgtool keygen -k signing-keys.pem -t ecdsa-p256
     ```
 
-1. Extract the public key into a C data structure:
-    ```
-    $ imgtool getpub -k signing-keys.pem > signing_keys.c
-    ```
-
-1. Synchronize `signing-keys.pem` and `signing_keys.c` to `mbed-ce-mcuboot-blinky` repository.
+1. Synchronize `signing-keys.pem` to `mbed-ce-mcuboot-blinky` repository.
 
 1. In both `mbed-ce-mcuboot-demo` and `mbed-ce-mcuboot-blinky` repositories, change signature algorithm to ECDSA:
     **mbed_app.json5**:
