@@ -51,13 +51,25 @@ target_sources(${APP_TARGET}
     PRIVATE
         secondary_bd.cpp
         enc_key.c
-        signing_keys.c
         shared_data.c
+)
+
+# Patch for flash_area_get_sector not ported yet for Mbed CE
+get_target_property(MBED_MCUBOOT_SOURCE_DIR mbed-mcuboot SOURCE_DIR)
+set_source_files_properties(${MBED_MCUBOOT_SOURCE_DIR}/src/flash_map_backend.cpp
+    TARGET_DIRECTORY
+        mbed-mcuboot
+    PROPERTIES
+        HEADER_FILE_ONLY ON
+)
+target_sources(mbed-mcuboot
+    PRIVATE
+        flash_map_backend.cpp
 )
 
 target_link_libraries(${APP_TARGET}
     PRIVATE
-        mbed-baremetal        
+        mbed-baremetal
         mbed-mcuboot
         mbed-mbedtls
         $<$<IN_LIST:COMPONENT_DATAFLASH=1,${MBED_TARGET_DEFINITIONS}>:mbed-storage-dataflash>
